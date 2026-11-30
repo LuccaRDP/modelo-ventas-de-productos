@@ -1,0 +1,15 @@
+{
+  "name": "tienda-bari-servidor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API de la tienda (Express + MySQL)",
+  "scripts": {
+    "dev": "node --watch --env-file=.env src/index.js",
+    "start": "node --env-file=.env src/index.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mysql2": "^3.14.0"
+  }
+}

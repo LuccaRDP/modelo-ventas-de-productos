@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/* Paleta de la marca (se usan como bg-tinta, text-oliva, border-salvia, etc.) */
+@theme {
+  --color-tinta: #0f0e0e;     /* negro de la marca */
+  --color-crema: #f0efea;     /* fondo */
+  --color-oliva: #627b47;     /* botones y acentos */
+  --color-verde: #196b1a;     /* éxito, precio mayorista */
+  --color-salvia: #90af8d;    /* detalles suaves */
+  --color-arena: #d9c9a3;     /* "Esperando pago" */
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+body {
+  @apply bg-crema text-tinta antialiased;
+}
+
+/* Clases reutilizables. Van en @layer components para que las clases de Tailwind
+   (por ejemplo bg-verde) les puedan ganar cuando se usan juntas. */
+@layer components {
+  .campo {
+    @apply w-full rounded-lg border border-tinta/20 bg-white px-3 py-2 text-sm outline-none focus:border-oliva focus:ring-2 focus:ring-oliva/20;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-tinta/20 bg-white px-4 py-2 text-sm font-medium transition hover:bg-tinta/5 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primario {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-tinta px-4 py-2 text-sm font-semibold text-crema transition hover:bg-oliva disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .tarjeta {
+    @apply rounded-2xl border border-tinta/10 bg-white;
+  }
+  .etiqueta {
+    @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-tinta/60;
+  }
+}
